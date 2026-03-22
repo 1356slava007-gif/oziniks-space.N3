@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Відгуки | Oziniks Space</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container"><a href="index.html" class="logo">Oziniks <span>Space</span></a>
+            <nav><ul>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="about.html">Про нас</a></li>
+                <li><a href="services.html">Послуги</a></li>
+                <li><a href="reviews.html" class="active">Відгуки</a></li>
+                <li><a href="booking.html">Бронювання</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+    <section class="container">
+        <h2>Відгуки відвідувачів</h2>
+        <div id="reviews-list" style="max-width: 600px; margin: 0 auto;">
+            <div class="card" style="margin-bottom: 20px; text-align: left;">
+                <p>"Дуже крута атмосфера, кава 10/10!"</p>
+                <small>— Артем</small>
+            </div>
+        </div>
+
+        <div style="max-width: 600px; margin: 40px auto; background: white; padding: 20px; border-radius: 15px;">
+            <h3>Залишити відгук</h3><br>
+            <input type="text" id="rev-name" placeholder="Ваше ім'я" style="width:100%; padding:10px; margin-bottom:10px;"><br>
+            <textarea id="rev-text" placeholder="Ваш відгук" style="width:100%; padding:10px; height:100px; margin-bottom:10px;"></textarea><br>
+            <button onclick="addReview()" class="btn" style="width:100%;">Надіслати</button>
+        </div>
+    </section>
+
+    <script>
+        function addReview() {
+            const name = document.getElementById('rev-name').value;
+            const text = document.getElementById('rev-text').value;
+            if(name && text) {
+                const html = `<div class="card" style="margin-bottom: 20px; text-align: left;"><p>"${text}"</p><small>— ${name}</small></div>`;
+                document.getElementById('reviews-list').innerHTML += html;
+                document.getElementById('rev-name').value = '';
+                document.getElementById('rev-text').value = '';
+                alert('Відгук додано (локально)');
+            }
+        }
+    </script>
+</body>
+</html>

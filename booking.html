@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Бронювання | Oziniks Space</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container"><a href="index.html" class="logo">Oziniks <span>Space</span></a>
+            <nav><ul>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="about.html">Про нас</a></li>
+                <li><a href="services.html">Послуги</a></li>
+                <li><a href="reviews.html">Відгуки</a></li>
+                <li><a href="booking.html" class="active">Бронювання</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+    <section class="container">
+        <h2>Забронювати місце</h2>
+        <form id="tg-form" style="max-width:500px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px;">
+            <input type="text" id="name" placeholder="Ваше ім'я" required style="width:100%; padding:10px; margin-bottom:15px;">
+            <input type="tel" id="phone" placeholder="Телефон" required style="width:100%; padding:10px; margin-bottom:15px;">
+            <input type="date" id="date" required style="width:100%; padding:10px; margin-bottom:15px;">
+            <button type="submit" class="btn" style="width:100%">Надіслати в Telegram</button>
+        </form>
+
+        <div style="margin-top: 50px; text-align: center;">
+            <h2>Наші Контакти</h2>
+            <p><strong>Адреса:</strong> м. Житомир, вул. Коростишівська, 15 (приклад)</p>
+            <p><strong>Тел:</strong> +380983297375</p>
+            <p><strong>Instagram:</strong> <a href="https://www.instagram.com/oziniks">@oziniks</a></p>
+            <br>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d81423.86159268305!2d28.58628043690666!3d50.258522361414434!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x472c64843911c759%3A0xc030ec6d1f97486e!2z0JbQuNGC0L7QvNC40YAsINCW0LjRgtC-0LzQuNGA0YHQutCw0Y8g0L7QsdC70LDRgdGC0YwsIDEwMDAx!5e0!3m2!1sru!2sua!4v1711100000000!5m2!1sru!2sua" width="100%" height="300" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <script>
+        const TELEGRAM_TOKEN = '8721517205:AAGldIdyNIEyz52svYzxfEBh93-FTBNP5cs';
+        const TELEGRAM_CHAT_ID = '1236246196';
+
+        document.getElementById('tg-form').onsubmit = async function(e) {
+            e.preventDefault();
+            const message = `🔔 *Бронювання!*\n👤 Клієнт: ${document.getElementById('name').value}\n📞 Тел: ${document.getElementById('phone').value}\n📅 Дата: ${document.getElementById('date').value}`;
+            const url = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`;
+            await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: message, parse_mode: 'Markdown' })
+            });
+            alert('Ілля отримав вашу заявку!');
+            this.reset();
+        };
+    </script>
+</body>
+</html>
